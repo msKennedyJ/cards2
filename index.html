@@ -18,6 +18,22 @@
             <div class="cards-row" id="cardsRow"></div>
         </div>
 
+        <div class="betting-area">
+
+    <h2>Balance: <span id="balance">100 CHF</span></h2>
+
+    <label for="betAmount">Your bet (CHF):</label>
+
+    <input
+        type="number"
+        id="betAmount"
+        min="1"
+        max="100"
+        value="10"
+    >
+
+</div>
+
         <div class="buttons">
             <button id="higher" onclick="makeGuess('higher')">
                 Higher ↑
