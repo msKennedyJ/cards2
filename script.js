@@ -289,6 +289,9 @@ function startGame() {
         "Will the next card be higher or lower?";
 
     updateScore();
+    balance = STARTING_BALANCE;
+
+    updateBalance();
 
     document.getElementById("higher").disabled = false;
     document.getElementById("lower").disabled = false;
