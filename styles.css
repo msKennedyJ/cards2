@@ -354,3 +354,27 @@ button:disabled {
     display: none;
     flex: none;
 }
+.betting-area {
+    margin: 20px auto;
+    padding: 15px;
+    text-align: center;
+}
+
+.betting-area h2 {
+    margin-bottom: 15px;
+    color: #facc15;
+}
+
+.betting-area label {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.betting-area input {
+    width: 100px;
+    padding: 10px;
+    font-size: 18px;
+    text-align: center;
+    border-radius: 8px;
+    border: none;
+}
