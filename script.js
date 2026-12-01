@@ -300,83 +300,140 @@ function startGame() {
 
 
 function makeGuess(guess) {
+
     if (gameOver || cardsRevealed >= TOTAL_CARDS) {
         return;
     }
 
+    // Get the player's bet
+    const bet = Number(
+        document.getElementById("betAmount").value
+    );
+
+    // Validate bet
+    if (
+        !Number.isFinite(bet) ||
+        bet <= 0 ||
+        bet > balance
+    ) {
+
+        document.getElementById("message").textContent =
+            "Please enter a valid bet!";
+
+        return;
+    }
+
+    // Deal next card
     const nextCard = deck.pop();
 
-    // Reveal and flip the next card
     displayCard(nextCard, cardsRevealed);
 
     cardsRevealed++;
 
     let correct = false;
 
-    // Check the guess
+    // Check guess
     if (nextCard.value === currentCard.value) {
+
         correct = true;
 
         document.getElementById("message").textContent =
-            "Same value! You continue!";
+            "Same value! You win your bet!";
+
     }
 
     else if (
         guess === "higher" &&
         nextCard.value > currentCard.value
     ) {
+
         correct = true;
 
         document.getElementById("message").textContent =
             "Correct! The card is higher!";
+
     }
 
     else if (
         guess === "lower" &&
         nextCard.value < currentCard.value
     ) {
+
         correct = true;
 
         document.getElementById("message").textContent =
             "Correct! The card is lower!";
+
     }
 
     else {
+
+        correct = false;
+
         document.getElementById("message").textContent =
-            "Wrong guess! Game over!";
+            "Wrong guess! You lost " + bet + " CHF.";
+
+    }
+
+
+    // Update balance
+    if (correct) {
+
+        balance += bet;
+
+        playCorrectSound();
+
+    }
+
+    else {
+
+        balance -= bet;
 
         playLoseSound();
 
-        currentCard = nextCard;
+    }
 
-        updateScore();
+
+    // Update current card
+    currentCard = nextCard;
+
+    // Update displays
+    updateBalance();
+    updateScore();
+
+
+    // Check if player has run out of money
+    if (balance <= 0) {
+
+        balance = 0;
+
+        updateBalance();
+
+        document.getElementById("message").textContent =
+            "GAME OVER! You have run out of money!";
+
         endGame();
 
         return;
+
     }
 
-    currentCard = nextCard;
 
-    updateScore();
-
-    // Have all ten cards been revealed?
+    // Check if all cards have been revealed
     if (cardsRevealed === TOTAL_CARDS) {
+
         document.getElementById("message").textContent =
             "YOU WIN! Amazing! All 10 cards revealed!";
 
         playWinSound();
+
         launchConfetti();
 
         endGame();
+
     }
 
-    else {
-        // Ordinary correct-answer sound
-        playCorrectSound();
-    }
 }
-
-
 
 // Update score
 function updateScore() {
