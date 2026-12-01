@@ -1,4 +1,7 @@
-
+// Betting system
+const STARTING_BALANCE = 100;
+let balance = STARTING_BALANCE;
+let currentBet = 10;
 // Game settings
 const TOTAL_CARDS = 10;
 
@@ -380,7 +383,16 @@ function updateScore() {
     document.getElementById("score").textContent =
         `Cards revealed: ${cardsRevealed} / ${TOTAL_CARDS}`;
 }
+// Update money balance
+function updateBalance() {
 
+    document.getElementById("balance").textContent =
+        balance.toFixed(2) + " CHF";
+
+    // Update maximum bet
+    document.getElementById("betAmount").max = balance;
+
+}
 
 // End game
 function endGame() {
