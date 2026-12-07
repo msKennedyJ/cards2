@@ -464,7 +464,28 @@ function endGame() {
     document.getElementById("score").style.display = "none";
     document.getElementById("playAgain").style.display = "block";
 }
+// Update betting slider
+function updateBetSlider() {
 
+    const slider = document.getElementById("betAmount");
+
+    // Maximum bet is always the current balance
+    slider.max = balance;
+
+    // Prevent bet from exceeding balance
+    if (Number(slider.value) > balance) {
+        slider.value = balance;
+    }
+
+    // Update displayed bet
+    document.getElementById("betValue").textContent =
+        slider.value;
+
+    // Update maximum label
+    document.getElementById("maxBetLabel").textContent =
+        balance + " CHF";
+
+}
 
 // Start game when page loads
 startGame();
