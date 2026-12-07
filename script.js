@@ -284,6 +284,9 @@ function startGame() {
     displayCard(currentCard, 0);
 
     cardsRevealed = 1;
+    document.getElementById("betAmount").value = 10;
+
+    updateBalance();
 
     document.getElementById("message").textContent =
         "Will the next card be higher or lower?";
