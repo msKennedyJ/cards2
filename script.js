@@ -449,8 +449,7 @@ function updateBalance() {
     document.getElementById("balance").textContent =
         balance.toFixed(2) + " CHF";
 
-    // Update maximum bet
-    document.getElementById("betAmount").max = balance;
+    updateBetSlider();
 
 }
 
