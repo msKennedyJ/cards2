@@ -429,7 +429,7 @@ function makeGuess(guess) {
     if (cardsRevealed === TOTAL_CARDS) {
 
         document.getElementById("message").textContent =
-            "YOU WIN! Amazing! All 10 cards revealed!";
+    "Your final balance is " + balance.toFixed(2) + " CHF!";
 
         playWinSound();
 
