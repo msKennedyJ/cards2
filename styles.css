@@ -355,26 +355,45 @@ button:disabled {
     flex: none;
 }
 .betting-area {
-    margin: 20px auto;
-    padding: 15px;
+    width: 100%;
+    max-width: 350px;
+    margin: 5px auto;
+    padding: 10px;
     text-align: center;
+    flex-shrink: 0;
 }
 
 .betting-area h2 {
     margin-bottom: 15px;
     color: #facc15;
+    font-size: 24px;
 }
 
 .betting-area label {
     display: block;
-    margin-bottom: 8px;
+    margin-bottom: 15px;
+    color: #f9fafb;
+    font-size: 17px;
 }
 
-.betting-area input {
-    width: 100px;
-    padding: 10px;
-    font-size: 18px;
-    text-align: center;
-    border-radius: 8px;
-    border: none;
+#betValue {
+    color: #facc15;
+    font-size: 21px;
+}
+
+/* Slider */
+#betAmount {
+    width: 100%;
+    height: 8px;
+    cursor: pointer;
+    accent-color: #10b981;
+}
+
+/* Minimum and maximum labels */
+.slider-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+    color: #9ca3af;
+    font-size: 13px;
 }
