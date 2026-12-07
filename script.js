@@ -485,6 +485,15 @@ function updateBetSlider() {
         balance + " CHF";
 
 }
+// Listen for slider movement
+document.getElementById("betAmount").addEventListener(
+    "input",
+    function() {
 
+        document.getElementById("betValue").textContent =
+            this.value;
+
+    }
+);
 // Start game when page loads
 startGame();
