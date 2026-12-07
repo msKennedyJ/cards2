@@ -291,7 +291,7 @@ function startGame() {
     document.getElementById("message").textContent =
         "Will the next card be higher or lower?";
 
-    updateScore();
+    
     balance = STARTING_BALANCE;
 
     updateBalance();
@@ -405,7 +405,7 @@ function makeGuess(guess) {
 
     // Update displays
     updateBalance();
-    updateScore();
+    
 
 
     // Check if player has run out of money
@@ -463,7 +463,7 @@ function endGame() {
     document.getElementById("higher").disabled = true;
     document.getElementById("lower").disabled = true;
 
-    document.getElementById("score").style.display = "none";
+    
     document.getElementById("playAgain").style.display = "block";
 }
 // Update betting slider
